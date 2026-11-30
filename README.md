@@ -1,6 +1,6 @@
 # MoodCast
 
-**A privacy-first mood weather journal.** Write your day. On-device AI reads it, names your mood weather, leaves a caring note and shows a weekly mood light. Your diary never leaves your device; the cloud sees only a digest you approve.
+**Like a fitness tracker, but for your mood.** MoodCast turns your diary into mood weather, shows what keeps affecting your mood (sleep, exercise, work, people) and helps you see what to change. Write your day. On-device AI reads it, names your mood weather, leaves a caring note and shows a weekly mood light. Your diary never leaves your device; the cloud sees only a digest you approve.
 
 Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference** (Web, Chrome).
 

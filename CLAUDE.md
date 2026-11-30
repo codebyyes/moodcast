@@ -27,6 +27,10 @@ Read this first. It records what was decided, what is done and what is left, so 
 - App Check: enforced for AI Logic. The app runs in **debug-token mode**; token is in `firebase-config.js` and must be registered in Firebase console → App Check → Apps → MoodCast Web → ⋮ → Manage debug tokens. Debug token "MoodCast hackathon" **registered on Nov 25** (no reCAPTCHA provider registered).
 - Firebase JS SDK loaded from CDN `https://www.gstatic.com/firebasejs/13.4.0/` (hybrid needs 12.5.0+).
 
+## Positioning (agreed Nov 30)
+
+Lead with what MoodCast **is**: "Like a fitness tracker, but for your mood" — it sorts your mood into weather, finds what keeps affecting it (sleep, exercise, work, people, drinking…) and helps you see what to change. Keep "not medical / not surveillance" in the promise and small print, not as the headline.
+
 ## Product decisions (do not change without asking the user)
 
 1. **Diary text never leaves the device.** Entry reading uses `InferenceMode.ONLY_ON_DEVICE`. There is deliberately **no cloud fallback** for diary text. On unsupported devices the user picks the weather by hand.

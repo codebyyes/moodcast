@@ -7,7 +7,7 @@ Read this first. It records what was decided, what is done and what is left, so 
 - Replies in **Traditional Chinese (Taiwan)**. Keep replies short and concrete.
 - **Complete beginner**: does not write code. Give one step at a time (what to tap, what to paste), and ask for a screenshot after each step.
 - Works mostly on an **iPad** (Chrome on iPad cannot run on-device AI).
-- Has an **M4 Mac mini, 16 GB RAM, 256 GB SSD** at home, available on **Sunday Nov 30, 2026** for testing and recording. Busy preparing for graduate school until Nov 29.
+- Has an **M4 Mac mini, 16 GB RAM, 256 GB SSD** at home (used on Nov 30 for on-device testing). Busy preparing for graduate school.
 - Prefers honest, careful wording; dislikes overclaiming. Wants the app kept clearly **non-medical**.
 
 ## The hackathon
@@ -15,17 +15,26 @@ Read this first. It records what was decided, what is done and what is left, so 
 - **#BuildHybridAI 2026** (Google, Devpost): https://firebasehybridaihackathon.devpost.com/
 - **Deadline: Nov 30, 2026, 2:00 PM PST = Dec 1, 2026, 6:00 AM Taipei.**
 - Required: Firebase AI Logic hybrid inference, App Check (debug token accepted), public repo with an open-source license, runtime calls to Firebase AI Logic, English support, YouTube demo video under 3 minutes (English or English subtitles), a test link free until judging ends, text description.
-- Registered on Devpost. Project draft created: name **MoodCast**; elevator pitch (194 chars): "Write your day. On-device AI reads it, names your mood weather, leaves a caring note and shows a weekly mood light. Your diary never leaves your device; the cloud sees only a digest you approve."
+- Registered on Devpost. Project draft created: name **MoodCast**. Elevator pitch to use (186 chars): "Like a fitness tracker, but for your mood. Write your day: on-device AI names your mood weather, and a weekly light and report show what affects you. Your diary never leaves your device."
 - The full English project report (design source of truth) is a Claude Docs artifact titled "MoodCast: A Privacy-First Mood Weather Journal": https://claude.ai/artifact/1VAvXKkpNETTrLu7CkqEpB
 
-## Accounts and IDs (all public client values)
+## Accounts and IDs (all public client values, no secrets)
 
-- GitHub repo: `codebyyes/moodcast` (public, MIT license).
-- Hosting plan: **GitHub Pages** → https://codebyyes.github.io/moodcast/ (chosen over Firebase Hosting because the user cannot use a terminal on iPad).
-- Firebase project: `moodcast-dc0c1`, **Spark (free) plan, no credit card**. Web app nickname "MoodCast Web". Config is in `firebase-config.js`.
-- Firebase AI Logic: enabled with **Gemini Developer API** (free tier). AI monitoring turned off. Gemini in Firebase and Google Analytics turned off (privacy).
-- App Check: enforced for AI Logic. The app runs in **debug-token mode**; token is in `firebase-config.js` and must be registered in Firebase console → App Check → Apps → MoodCast Web → ⋮ → Manage debug tokens. Debug token "MoodCast hackathon" **registered on Nov 25** (no reCAPTCHA provider registered).
-- Firebase JS SDK loaded from CDN `https://www.gstatic.com/firebasejs/13.4.0/` (hybrid needs 12.5.0+).
+- **GitHub**: account `codebyyes`, repo `codebyyes/moodcast` (public, MIT license). Claude pushes through the **Claude GitHub App** (the user added the moodcast repo to the app's access list).
+- **Hosting**: **GitHub Pages** → https://codebyyes.github.io/moodcast/ (Settings → Pages → Deploy from branch → main / root). Chosen over Firebase Hosting because the user cannot use a terminal on iPad. Free, no trial period.
+- **Firebase**: signed in with the user's own Google account. Project `moodcast-dc0c1`, **Spark (free) plan, no credit card**. Web app nickname "MoodCast Web". Config is in `firebase-config.js`.
+- **YouTube**: demo video uploaded from the iPad YouTube app, Public, "not made for kids", **title only, no description** (the user skipped the description to avoid a channel-verification delay for links). Title: "MoodCast – Like a fitness tracker, but for your mood (#BuildHybridAI 2026)". **Link: (pending, add here when the user sends it)**.
+- **Devpost**: registered for #BuildHybridAI 2026; project draft "MoodCast".
+
+## How Gemini is used (and paid for)
+
+- **No separate Gemini API key and no Google AI Studio account.** Gemini is reached only through **Firebase AI Logic** with the **Gemini Developer API** backend (`GoogleAIBackend`), enabled in the Firebase console on the Spark plan. The `apiKey` in `firebase-config.js` is the ordinary Firebase web key.
+- **Cost: free tier**, no credit card. If the free quota runs out, the cloud forecast fails; the on-device part keeps working. The free tier may use content to improve Google products; the user chose not to add a disclosure (only the user-approved digest is ever sent).
+- **Cloud model**: `gemini-3.5-flash-lite` (weekly forecast only, `PREFER_IN_CLOUD`, temperature 0.4, JSON schema).
+- **On-device model**: Gemini Nano built into desktop Chrome (diary reading, `ONLY_ON_DEVICE`). Needs Chrome 139+, the flag **Prompt API Multimodal Input** (`chrome://flags/#prompt-api-multimodal-input` in Chrome 155), 22 GB free disk, 16 GB RAM or GPU > 4 GB VRAM. Not available on iPad/iPhone.
+- **App Check**: enforced for AI Logic, **debug-token mode**; token is in `firebase-config.js`, registered on Nov 25 as "MoodCast hackathon" in Firebase console → App Check → Apps → MoodCast Web → ⋮ → Manage debug tokens. No reCAPTCHA provider.
+- Turned **off** for privacy: AI monitoring, Gemini in Firebase, Google Analytics.
+- Firebase JS SDK from CDN `https://www.gstatic.com/firebasejs/13.4.0/` (hybrid needs 12.5.0+).
 
 ## Positioning (agreed Nov 30)
 
@@ -60,7 +69,7 @@ Lead with what MoodCast **is**: "Like a fitness tracker, but for your mood" — 
 - [x] App Check debug token registered in the Firebase console.
 - [x] Cloud forecast tested on iPad on Nov 25: demo week → yellow light → digest preview (names removed) → forecast written, badge "Written in the cloud". App Check debug token works.
 - [x] Nov 30: on-device reading works on the Mac mini (Chrome 155; the flag is now named **Prompt API Multimodal Input**, `chrome://flags/#prompt-api-multimodal-input`; ~25 GB freed by removing iMovie). Positive test entry → Sunny, Green day, note, footer, "Read on this device".
-- [ ] (original plan) **Sunday Nov 30 on the Mac mini**: Chrome 139+, enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, restart, make sure 22 GB free; prepare on-device AI; test reading entries (including a heavy test entry); fix issues.
-- [ ] Record the demo video (under 3 min, English): promise → write → read on device → calendar → weekly light → digest preview → forecast with badge → DevTools Network showing only the digest goes out.
+- [x] Nov 30: heavy test entry → Red day, 988 line, not blocked; red weekly light names the day; cloud forecast for the heavy week written in plain language. Fixes pushed (manual picker hidden after a read, local red-day safety net, "Save without reading" as a small link).
+- [x] Nov 30: demo video made in CapCut (剪映) from screenshots + English TTS narration (~2.5 min); uploaded to YouTube (link pending above).
 - [ ] Update the report's "Challenges" section with what really happened; move anything not built to "What's next".
 - [ ] Devpost submission: repo URL, Pages URL, YouTube URL, text description (from the report), thumbnail screenshot.

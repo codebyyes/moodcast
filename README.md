@@ -4,12 +4,15 @@
 
 Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference** (Web, Chrome).
 
+- **Live app:** https://codebyyes.github.io/moodcast/ (test passcode `1234`)
+- **Demo video:** coming soon
+
 ## How MoodCast uses Firebase AI Logic
 
 | Task | Input | Inference mode | Why |
 | --- | --- | --- | --- |
 | Read a diary entry: weather, day color, triggers, one note, one de-identified digest line | Raw diary text (private) | `ONLY_ON_DEVICE` (Gemini Nano in Chrome) | Diary text never leaves the device, by design. Structured JSON via `responseConstraint`. |
-| Weekly mood forecast | A digest the user reviews and edits; no diary text | `PREFER_IN_CLOUD`, falls back to on-device when offline | Needs stronger reasoning across the week; still works without a connection. |
+| Weekly mood report | A digest the user reviews and edits; no diary text | `PREFER_IN_CLOUD` (`gemini-3.5-flash-lite` via the Gemini Developer API), falls back to on-device when offline | Finds patterns across the week (what brought the storms, what cleared the sky, what to try next week); still works without a connection. |
 
 - The app shows where each forecast was written ("Written in the cloud" / "Written on this device") from `response.inferenceSource`.
 - Firebase App Check protects the Gemini API (debug token for the hackathon build).

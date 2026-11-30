@@ -20,6 +20,25 @@ Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference** (W
 
 The code lives in [`app.js`](app.js): `getAI`, `GoogleAIBackend`, `getGenerativeModel`, `InferenceMode`, `Schema`, `initializeDeviceModel` and `generateContent` are all called at runtime.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  D["Diary entry<br/>(private text)"] --> N["Gemini Nano in Chrome<br/>ONLY_ON_DEVICE"]
+  N --> R["Weather, day color, note,<br/>triggers, de-identified line"]
+  R --> S[("Browser storage<br/>on this device")]
+  S --> L["Weekly mood light<br/>(simple rules, on device)"]
+  S --> P["Digest preview<br/>user edits or removes every line"]
+  P -- "only the approved digest" --> C["Firebase AI Logic + App Check<br/>PREFER_IN_CLOUD (Gemini)"]
+  C --> W["Weekly report<br/>badge from inferenceSource"]
+```
+
+## Verify the privacy claim yourself
+
+1. Open Chrome DevTools → **Network** tab, then write an entry and press **Read my day**. No request carries the diary text: the reading runs inside Chrome.
+2. Or turn off Wi-Fi after the on-device model is prepared, and read an entry again: it still works.
+3. Turn the network back on and send the weekly report: the one request to Firebase AI Logic contains only the digest lines you saw in the preview.
+
 ## Run it
 
 MoodCast is a static web app with no build step.
@@ -47,6 +66,12 @@ Edit [`firebase-config.js`](firebase-config.js): replace `firebaseConfig` with y
 | Weekly forecast | Only the digest the user approves, sent to Gemini |
 
 MoodCast never reports, notifies or contacts anyone. It is a diary, not a monitoring system.
+
+## Known limits (honest notes)
+
+- **De-identification is a first pass, not a guarantee.** The on-device model removes names, places and companies when it writes each digest line, but a small model can miss something. That is why nothing goes to the cloud until the user has seen, edited or removed every line. The preview is the safeguard by design.
+- **Entries live only in this browser.** There is no account and no server copy, so clearing site data or changing computers removes them. Encrypted storage and an encrypted backup file are the first items below.
+- The on-device model needs desktop Chrome; on phones and tablets, the user picks the weather by hand and the weekly report still works.
 
 ## What's next
 

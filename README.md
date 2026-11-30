@@ -22,7 +22,7 @@ The code lives in [`app.js`](app.js): `getAI`, `GoogleAIBackend`, `getGenerative
 MoodCast is a static web app with no build step.
 
 1. Use **Chrome 139+ on a desktop computer** (Windows 10/11, macOS 13+, Linux) with at least 22 GB free disk space and 16 GB RAM or a GPU with more than 4 GB VRAM.
-2. Open `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, set it to **Enabled**, and restart Chrome.
+2. Open `chrome://flags/#prompt-api-multimodal-input` (named **Prompt API Multimodal Input** in recent Chrome; older versions: `#prompt-api-for-gemini-nano-multimodal-input`), set it to **Enabled**, and restart Chrome.
 3. Open the hosted app: **https://codebyyes.github.io/moodcast/**
 4. Press **Get started**, accept the promise and confirm you are 18+. **Test passcode: `1234`** (pre-filled in this hackathon test version, so you can come back later). If you change it and forget it, use **Start over** on the lock screen; this deletes the entries on that device.
 5. Press **Prepare on-device AI** once (the first download takes a few minutes).

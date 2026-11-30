@@ -5,7 +5,7 @@
 Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference** (Web, Chrome).
 
 - **Live app:** https://codebyyes.github.io/moodcast/ (test passcode `1234`)
-- **Demo video:** coming soon
+- **Demo video:** https://youtu.be/ZRBQ-FRDW1g
 
 ## How MoodCast uses Firebase AI Logic
 

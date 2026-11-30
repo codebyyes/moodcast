@@ -23,7 +23,7 @@ Read this first. It records what was decided, what is done and what is left, so 
 - **GitHub**: account `codebyyes`, repo `codebyyes/moodcast` (public, MIT license). Claude pushes through the **Claude GitHub App** (the user added the moodcast repo to the app's access list).
 - **Hosting**: **GitHub Pages** → https://codebyyes.github.io/moodcast/ (Settings → Pages → Deploy from branch → main / root). Chosen over Firebase Hosting because the user cannot use a terminal on iPad. Free, no trial period.
 - **Firebase**: signed in with the user's own Google account. Project `moodcast-dc0c1`, **Spark (free) plan, no credit card**. Web app nickname "MoodCast Web". Config is in `firebase-config.js`.
-- **YouTube**: demo video uploaded from the iPad YouTube app, Public, "not made for kids", **title only, no description** (the user skipped the description to avoid a channel-verification delay for links). Title: "MoodCast – Like a fitness tracker, but for your mood (#BuildHybridAI 2026)". **Link: (pending, add here when the user sends it)**.
+- **YouTube**: demo video uploaded from the iPad YouTube app, Public, "not made for kids", **title only, no description** (the user skipped the description to avoid a channel-verification delay for links). Title: "MoodCast – Like a fitness tracker, but for your mood (#BuildHybridAI 2026)". **Link: https://youtu.be/ZRBQ-FRDW1g** (sent Nov 30, 19:46 Taipei).
 - **Devpost**: registered for #BuildHybridAI 2026; project draft "MoodCast".
 
 ## How Gemini is used (and paid for)
@@ -70,6 +70,6 @@ Lead with what MoodCast **is**: "Like a fitness tracker, but for your mood" — 
 - [x] Cloud forecast tested on iPad on Nov 25: demo week → yellow light → digest preview (names removed) → forecast written, badge "Written in the cloud". App Check debug token works.
 - [x] Nov 30: on-device reading works on the Mac mini (Chrome 155; the flag is now named **Prompt API Multimodal Input**, `chrome://flags/#prompt-api-multimodal-input`; ~25 GB freed by removing iMovie). Positive test entry → Sunny, Green day, note, footer, "Read on this device".
 - [x] Nov 30: heavy test entry → Red day, 988 line, not blocked; red weekly light names the day; cloud forecast for the heavy week written in plain language. Fixes pushed (manual picker hidden after a read, local red-day safety net, "Save without reading" as a small link).
-- [x] Nov 30: demo video made in CapCut (剪映) from screenshots + English TTS narration (~2.5 min); uploaded to YouTube (link pending above).
+- [x] Nov 30: demo video made in CapCut (剪映) from screenshots + English TTS narration (~2.5 min); uploaded to YouTube: https://youtu.be/ZRBQ-FRDW1g.
 - [ ] Update the report's "Challenges" section with what really happened; move anything not built to "What's next".
 - [ ] Devpost submission: repo URL, Pages URL, YouTube URL, text description (from the report), thumbnail screenshot.

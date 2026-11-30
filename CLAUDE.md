@@ -72,4 +72,6 @@ Lead with what MoodCast **is**: "Like a fitness tracker, but for your mood" — 
 - [x] Nov 30: heavy test entry → Red day, 988 line, not blocked; red weekly light names the day; cloud forecast for the heavy week written in plain language. Fixes pushed (manual picker hidden after a read, local red-day safety net, "Save without reading" as a small link).
 - [x] Nov 30: demo video made in CapCut (剪映) from screenshots + English TTS narration (~2.5 min); uploaded to YouTube: https://youtu.be/ZRBQ-FRDW1g.
 - [ ] Update the report's "Challenges" section with what really happened; move anything not built to "What's next".
-- [ ] Devpost submission: repo URL, Pages URL, YouTube URL, text description (from the report), thumbnail screenshot.
+- [x] Nov 30, 21:04 Taipei: **Devpost project submitted** (story, built-with tags, try-it links, video, additional info incl. platform Web (Chrome), start date 11-25-26, testing instructions, license URL). Editable until the deadline.
+- [ ] Optional before the deadline: thumbnail (3:2 screenshot of the landing page), image gallery, "Describe your contribution".
+- Note: commits pushed after the deadline are not evaluated; avoid code changes now.

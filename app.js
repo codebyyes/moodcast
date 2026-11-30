@@ -283,9 +283,10 @@ function showManual(reason) {
 function pickManual(key) {
   const dateStr = currentDate();
   const e = db.entries[dateStr] || { text: $("entryText").value };
+  const hurt = SELF_HARM.test(e.text || $("entryText").value || "");
   Object.assign(e, {
-    weather: key, weatherPhrase: WEATHER[key].label, dayColor: DEFAULT_COLOR[key],
-    mentionsHurtingSelf: false, triggers: [], note: null, digestLine: "", source: "MANUAL"
+    weather: key, weatherPhrase: WEATHER[key].label, dayColor: hurt ? "red" : DEFAULT_COLOR[key],
+    mentionsHurtingSelf: hurt, triggers: [], note: null, digestLine: "", source: "MANUAL"
   });
   db.entries[dateStr] = e;
   saveDb();
@@ -328,6 +329,7 @@ async function readDay() {
     };
     db.entries[dateStr] = entry;
     saveDb();
+    show($("manualCard"), false);
     renderResult(entry);
   } catch (err) {
     console.error(err);

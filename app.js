@@ -416,7 +416,8 @@ function computeLight(days) {
 
   if (hurtDay) {
     const dayName = DAY_NAMES[(hurtDay.date.getDay() + 6) % 7];
-    const othersCalm = reds.filter((d) => d !== hurtDay).length < 3;
+    const others = read.filter((d) => d !== hurtDay);
+    const othersCalm = others.length > 0 && others.filter((d) => d.entry.dayColor === "red").length < 3;
     return {
       color: "red",
       text: `This week is marked red because of what you wrote on ${dayName}, when you mentioned hurting yourself or not wanting to go on.` +

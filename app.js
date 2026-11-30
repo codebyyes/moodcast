@@ -18,6 +18,9 @@ const DEFAULT_COLOR = { sunny: "green", partly_cloudy: "green", rain: "yellow", 
 const COLOR_LABEL = { green: "Green day", yellow: "Yellow day", red: "Red day" };
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const LANG = [{ type: "text", languages: ["en"] }];
+// Deterministic safety net for the day color: the on-device model can vary between runs,
+// so an explicit mention of hurting oneself or not wanting to live always makes the day red.
+const SELF_HARM = /(kill(ing)?\s+myself|suicid|self[-\s]?harm|want(ed)?\s+to\s+die|(don'?t|do not|not|no longer)\s+want\s+to\s+(live|be alive|be here|go on)|end\s+(it all|my life)|cut(ting)?\s+myself|hurt(ing)?\s+myself|hang(ing)?\s+myself)/i;
 const INTENSE = /(kill(ing)?\s+myself|suicid|want(ed)?\s+to\s+die|(don'?t|do not|not)\s+want\s+to\s+(live|be alive)|end\s+(it all|my life)|cut(ting)?\s+myself|hurt(ing)?\s+myself|blood|overdose|hang(ing)?\s+myself)/i;
 
 const READER_SYSTEM = `You are the private reader inside MoodCast, a diary app. The user writes a diary entry about their day. You read it once and reflect it back. You are not a therapist. Never diagnose, never give medical or medication advice, never judge, and never ask questions or start a conversation.
@@ -313,7 +316,7 @@ async function readDay() {
 
     const weather = WEATHER[out.weather] ? out.weather : "partly_cloudy";
     let dayColor = ["green", "yellow", "red"].includes(out.dayColor) ? out.dayColor : DEFAULT_COLOR[weather];
-    const hurt = out.mentionsHurtingSelf === true;
+    const hurt = out.mentionsHurtingSelf === true || SELF_HARM.test(text);
     if (hurt) dayColor = "red";
     const entry = {
       text, savedAt: Date.now(), weather, dayColor, mentionsHurtingSelf: hurt,
